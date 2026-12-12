@@ -1,0 +1,25 @@
+{
+  "name": "wakebook",
+  "description": "wakebook: changelogs, release notes and launch posts from git history",
+  "owner": {
+    "name": "Athul Iyju Jacob",
+    "email": "aijacob@oldport.ae"
+  },
+  "plugins": [
+    {
+      "name": "wakebook",
+      "source": "./",
+      "description": "Turn git history into a CHANGELOG, release notes and launch posts in your voice.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Athul Iyju Jacob",
+        "email": "aijacob@oldport.ae"
+      },
+      "homepage": "https://github.com/aijacob/wakebook",
+      "repository": "https://github.com/aijacob/wakebook",
+      "license": "MIT",
+      "keywords": ["changelog", "release-notes", "conventional-commits", "semver", "launch-posts"],
+      "category": "productivity"
+    }
+  ]
+}

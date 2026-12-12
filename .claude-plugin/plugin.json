@@ -1,0 +1,14 @@
+{
+  "name": "wakebook",
+  "version": "0.1.0",
+  "description": "Turn git history into a CHANGELOG, release notes and launch posts in your voice. Deterministic CLI plus a skill that writes and lints the posts.",
+  "author": {
+    "name": "Athul Iyju Jacob",
+    "email": "aijacob@oldport.ae",
+    "url": "https://github.com/aijacob"
+  },
+  "homepage": "https://github.com/aijacob/wakebook",
+  "repository": "https://github.com/aijacob/wakebook",
+  "license": "MIT",
+  "keywords": ["changelog", "release-notes", "conventional-commits", "semver", "launch-posts"]
+}
