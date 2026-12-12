@@ -2,6 +2,8 @@
 // argument array, so nothing goes through a shell and paths with spaces work
 // the same on Windows, macOS and Linux.
 import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export class GitError extends Error {
   /** @param {string} message @param {string} [stderr] */
@@ -132,7 +134,9 @@ const US = '\x1f';
 export function readCommits({ cwd, range, since = null, path = null }) {
   const args = [
     'log',
-    `--format=${RS}%H${US}%P${US}%an${US}%ae${US}%aI${US}%s${US}%b${US}`,
+    // %x1e and %x1f are expanded by git, so no control characters go through
+    // the command line (safer on Windows).
+    '--format=%x1e%H%x1f%P%x1f%an%x1f%ae%x1f%aI%x1f%s%x1f%b%x1f',
     '--numstat',
     '--no-renames',
     '--no-color',
@@ -182,4 +186,17 @@ export function parseLog(out) {
     });
   }
   return commits;
+}
+
+/**
+ * True when the module at importMetaUrl is the script node was started with.
+ * Compares resolved paths, case-insensitively on Windows, so mixed slashes or
+ * drive letter case from a runner do not matter.
+ * @param {string} importMetaUrl
+ */
+export function isMain(importMetaUrl) {
+  if (!process.argv[1]) return false;
+  const a = resolve(fileURLToPath(importMetaUrl));
+  const b = resolve(process.argv[1]);
+  return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
 }

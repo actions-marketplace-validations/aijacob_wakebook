@@ -5,12 +5,11 @@
 import { appendFileSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { fileURLToPath } from 'node:url';
 import { analyze } from '../src/analyze.js';
 import { loadConfig, withOverrides } from '../src/config.js';
 import { renderRelease, releaseTitle } from '../src/release.js';
 import { renderSection, sectionMeta } from '../src/changelog.js';
-import { readCommits, repoRoot } from '../src/git.js';
+import { readCommits, repoRoot, isMain } from '../src/git.js';
 import { resolveRange } from '../src/range.js';
 import { lintCommits } from '../src/lint-commits.js';
 import { failsAt } from '../src/lint-post.js';
@@ -132,7 +131,7 @@ export async function runAction({ env = process.env, fetchImpl = globalThis.fetc
   return { mode, exitCode: 0, outputs };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMain(import.meta.url)) {
   runAction().then(
     (r) => { process.exitCode = r.exitCode; },
     (err) => {

@@ -5,7 +5,7 @@
 //   node test/fixtures/build.js [outDir]
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -199,7 +199,7 @@ export function buildFixtures(outDir = join(tmpdir(), `wakebook-fixtures-v${FIXT
   return paths;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && resolve(fileURLToPath(import.meta.url)).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
   const out = process.argv[2];
   const p = out ? buildFixtures(out) : buildFixtures();
   process.stdout.write(`${JSON.stringify(p, null, 2)}\n`);
