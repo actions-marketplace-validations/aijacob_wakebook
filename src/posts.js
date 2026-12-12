@@ -82,7 +82,7 @@ export function linkedin(a, ctx) {
   if (hook.length > 140) hook = `${ctx.name}${v} is out.`;
   lines.push(hook, '');
   const c = counts(a);
-  if (ctx.description) lines.push(`${ctx.name} ${lowerFirst(ctx.description.replace(/\.$/, ''))}.${c ? ` This release brings ${c}.` : ''}`, '');
+  if (ctx.description) lines.push(`${ctx.name}: ${ctx.description.replace(/\.$/, '')}.${c ? ` This release brings ${c}.` : ''}`, '');
   else if (c) lines.push(`This release brings ${c}.`, '');
   if (top.length) {
     lines.push('What changed:', '');

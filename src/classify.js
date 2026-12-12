@@ -195,7 +195,7 @@ const LEADING_VERBS = [
   [/^(bump(s|ed)?|upgrade[sd]?)\b/i, 'deps'],
   [/^(optimi[sz]e[sd]?|speed up)\b/i, 'perf'],
   [/^(format(ted)?|lint)\b/i, 'style'],
-  [/^(update[sd]?|change[sd]?|improve[sd]?|make[s]?|use[sd]?|switch(es|ed)?|replace[sd]?|tweak(s|ed)?|rework(s|ed)?)\b/i, 'change'],
+  [/^(update[sd]?|change[sd]?|improve[sd]?|enhance[sd]?|polish(es|ed)?|make[s]?|use[sd]?|switch(es|ed)?|replace[sd]?|tweak(s|ed)?|rework(s|ed)?|adjust(s|ed)?)\b/i, 'change'],
 ];
 
 /** PR label -> type. Matching is case-insensitive and on whole label text. */

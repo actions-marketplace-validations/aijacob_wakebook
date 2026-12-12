@@ -47,7 +47,7 @@ const RELEASE_SUBJECT = /^(?:chore(?:\([^)]*\))?:\s*)?(?:release|version|bump ve
 
 /** @param {string} subject */
 export function isReleaseCommit(subject) {
-  return RELEASE_SUBJECT.test(subject.trim());
+  return RELEASE_SUBJECT.test(subject.replace(/\s*\(#\d+\)\s*$/, '').trim());
 }
 
 const FORMAT_HINT = /\b(format(ting|ted)?|prettier|whitespace|indent(ation)?|lint(ing)?(\s+fix(es)?)?|eslint\s+--fix|style)\b/i;
