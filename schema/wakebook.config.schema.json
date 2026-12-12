@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aijacob/wakebook/main/schema/wakebook.config.schema.json",
+  "title": "wakebook config",
+  "description": "wakebook.config.json at the project root. Every key is optional. CLI flags override these values.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Used in posts. Defaults come from package.json and the git remote.",
+      "properties": {
+        "name": { "type": ["string", "null"], "description": "Name shown in posts." },
+        "description": { "type": ["string", "null"], "description": "One sentence about the project, used in LinkedIn posts." },
+        "url": { "type": ["string", "null"], "description": "Link used in posts when posts.link is not set." },
+        "install": { "type": ["string", "null"], "description": "How to try it, e.g. \"npx wakebook\". Default: npx <package name>@latest." }
+      }
+    },
+    "repo": { "type": ["string", "null"], "description": "owner/name on GitHub. Default: parsed from the origin remote." },
+    "tagPrefix": { "type": ["string", "null"], "description": "Version tag prefix, e.g. \"v\" or \"my-pkg@\". Default: any tag containing a digit." },
+    "path": { "type": ["string", "null"], "description": "Only read commits that touch this directory (monorepos)." },
+    "changelog": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string", "default": "CHANGELOG.md" },
+        "includeTypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["feat", "fix", "perf", "revert", "deprecate", "remove", "security", "change"],
+          "description": "Commit types that appear in the changelog. Add docs, refactor, deps, test, ci, build, chore or style to show them."
+        },
+        "showHashes": { "type": "boolean", "default": true, "description": "Link the commit when there is no PR number." },
+        "linkPRs": { "type": "boolean", "default": true, "description": "Link the PR number when one is known." },
+        "unreleasedTitle": { "type": "string", "default": "Unreleased" }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Noise filters. Set one to false to keep those commits.",
+      "properties": {
+        "merges": { "type": "boolean", "default": true },
+        "reverts": { "type": "boolean", "default": true, "description": "Drop a commit and its revert when both are in the range." },
+        "bots": { "type": "boolean", "default": true },
+        "formatting": { "type": "boolean", "default": true },
+        "lockfiles": { "type": "boolean", "default": true },
+        "releases": { "type": "boolean", "default": true, "description": "Drop commits like \"1.2.3\" or \"chore(release): 1.2.3\"." },
+        "empty": { "type": "boolean", "default": true },
+        "vague": { "type": "boolean", "default": true, "description": "Drop subjects like \"wip\", \"misc\" or \"address review comments\" that have no body." }
+      }
+    },
+    "bots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Author name or email fragments treated as bots, in addition to anything ending in [bot]."
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zeroMajor": {
+          "enum": ["shift", "semver"],
+          "default": "shift",
+          "description": "shift: in 0.x a breaking change bumps the minor and a feature bumps the patch. semver: plain semver rules."
+        },
+        "bumpFiles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["package.json", "package-lock.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"],
+          "description": "Files that --bump updates. JSON files and TOML files with a version = \"x\" line are supported."
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "highlights": { "type": "integer", "minimum": 0, "default": 3, "description": "How many entries to lead the release notes with." }
+      }
+    },
+    "posts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hashtags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "link": { "type": ["string", "null"], "description": "Link used in every post. Default: the release page." },
+        "bannedPhrases": { "type": "array", "items": { "type": "string" }, "description": "Replaces the default banned list." },
+        "extraBannedPhrases": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Added to the default banned list." },
+        "allowPhrases": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Removed from the banned list." },
+        "maxHashtags": { "type": "integer", "minimum": 0, "default": 3 },
+        "voice": { "type": "string", "default": ".wakebook/voice.md", "description": "Tone notes and example posts the agent skill reads." },
+        "linkedin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minWords": { "type": "integer", "default": 120 },
+            "maxWords": { "type": "integer", "default": 220 }
+          }
+        },
+        "x": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxChars": { "type": "integer", "default": 280 },
+            "maxThread": { "type": "integer", "default": 5 }
+          }
+        },
+        "bluesky": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxChars": { "type": "integer", "default": 300 }
+          }
+        }
+      }
+    },
+    "lint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "failOn": { "enum": ["error", "warn", "info", "none"], "default": "error" },
+        "types": { "type": "array", "items": { "type": "string" }, "description": "Allowed Conventional Commit types." },
+        "scopes": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Allowed scopes. Empty means any scope." },
+        "headerMaxLength": { "type": "integer", "default": 72, "description": "Warn above this many characters." },
+        "headerHardLength": { "type": "integer", "default": 100, "description": "Error above this many characters." }
+      }
+    },
+    "github": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxLookups": { "type": "integer", "minimum": 0, "default": 60, "description": "Most GitHub API calls made to match commits to pull requests." }
+      }
+    }
+  }
+}
