@@ -4,7 +4,7 @@
 //
 //   node test/fixtures/build.js [outDir]
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync, renameSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -181,7 +181,6 @@ function monorepo(root) {
  * @returns {{ root: string, conventional: string, messy: string, botHeavy: string, monorepo: string }}
  */
 export function buildFixtures(outDir = join(tmpdir(), `wakebook-fixtures-v${FIXTURE_VERSION}`)) {
-  const marker = join(outDir, '.built');
   const paths = {
     root: outDir,
     conventional: join(outDir, 'conventional'),
@@ -189,13 +188,39 @@ export function buildFixtures(outDir = join(tmpdir(), `wakebook-fixtures-v${FIXT
     botHeavy: join(outDir, 'bot-heavy'),
     monorepo: join(outDir, 'monorepo'),
   };
-  if (existsSync(marker) && readFileSync(marker, 'utf8') === FIXTURE_VERSION) return paths;
-  mkdirSync(outDir, { recursive: true });
-  conventional(outDir);
-  messy(outDir);
-  botHeavy(outDir);
-  monorepo(outDir);
-  writeFileSync(marker, FIXTURE_VERSION);
+  const ready = (dir) => existsSync(join(dir, '.built')) && readFileSync(join(dir, '.built'), 'utf8') === FIXTURE_VERSION;
+  if (ready(outDir)) return paths;
+  // node:test runs test files in parallel processes. Each builds into its own
+  // folder and renames it into place, so no process ever sees a half-built repo.
+  const work = `${outDir}.tmp-${process.pid}-${Math.random().toString(36).slice(2)}`;
+  mkdirSync(work, { recursive: true });
+  conventional(work);
+  messy(work);
+  botHeavy(work);
+  monorepo(work);
+  writeFileSync(join(work, '.built'), FIXTURE_VERSION);
+  if (ready(outDir)) {
+    rmSync(work, { recursive: true, force: true });
+    return paths;
+  }
+  if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
+  // Windows can hold a just-written folder open for a moment (indexers,
+  // antivirus), so retry the rename briefly before giving up.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      renameSync(work, outDir);
+      break;
+    } catch (err) {
+      if (ready(outDir)) { rmSync(work, { recursive: true, force: true }); break; }
+      const code = /** @type {any} */ (err).code;
+      if (attempt < 10 && (code === 'EPERM' || code === 'EBUSY' || code === 'EACCES')) {
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
+        continue;
+      }
+      rmSync(work, { recursive: true, force: true });
+      throw err;
+    }
+  }
   return paths;
 }
 
