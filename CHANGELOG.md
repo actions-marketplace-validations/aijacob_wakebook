@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **cli:** Clear error for a missing lint-post file ([68412d8](https://github.com/aijacob/wakebook/commit/68412d8b55b01b821c9af8fa1a93feed16ce89b0))
+- Use git format escapes and robust entry detection on Windows ([fb40d80](https://github.com/aijacob/wakebook/commit/fb40d8081ded990090725e083fdc4b781775bda3))
 - **changelog:** Keep one blank line after a rewritten section ([02c5463](https://github.com/aijacob/wakebook/commit/02c546390c0a0065c2d5d8170c1ec5f4c44a45fb))
 - **post:** Stop counting file names such as config.json as links ([6a89026](https://github.com/aijacob/wakebook/commit/6a890266e0172c583d0080f76af4f76666d42bc3))
 - **lint:** Stop flagging proper nouns in subject-case ([5c970a9](https://github.com/aijacob/wakebook/commit/5c970a99570a1c9d5fb8c03f1cefd714fa505bd9))
