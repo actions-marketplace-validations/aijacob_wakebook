@@ -1,0 +1,48 @@
+name: Bug report
+description: Something wakebook got wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and what you saw.
+      placeholder: |
+        npx wakebook changelog --from v1.2.0
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: commits
+    attributes:
+      label: Commits involved
+      description: For a wrong classification, paste the commit subject and the entry from `wakebook --json` (its type, confidence and reasons).
+  - type: input
+    id: version
+    attributes:
+      label: wakebook version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: How you ran it
+      options:
+        - CLI
+        - Agent skill
+        - Claude Code plugin
+        - GitHub Action
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and Node version
+      placeholder: Windows 11, Node 22.11

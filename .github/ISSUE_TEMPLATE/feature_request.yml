@@ -1,0 +1,20 @@
+name: Feature request
+description: Something wakebook should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and where does wakebook fall short?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A commit history, a changelog section or a post that shows the case.
