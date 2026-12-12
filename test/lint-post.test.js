@@ -79,3 +79,8 @@ test('fail-on levels', () => {
   assert.equal(failsAt(warn, 'warn'), true);
   assert.equal(failsAt(warn, 'none'), false);
 });
+
+test('file names are not links', () => {
+  const r = lint('Adds a schema for wakebook.config.json and package.json. https://github.com/aijacob/wakebook', 'x');
+  assert.equal(r.stats.links, 1);
+});

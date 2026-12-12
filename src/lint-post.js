@@ -4,7 +4,7 @@
 
 export const CHANNELS = ['linkedin', 'x', 'bluesky', 'readme'];
 
-const URL_RE = /\bhttps?:\/\/[^\s<>()]+[^\s<>().,!?;:'"]|\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|dev|ae|ai|co|app|me|sh|so|xyz|gg|tech|page|site|info|in|uk)(?:\/[^\s<>()]*[^\s<>().,!?;:'"])?/gi;
+const URL_RE = /\bhttps?:\/\/[^\s<>()]+[^\s<>().,!?;:'"]|\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|dev|ae|ai|co|app|me|sh|so|xyz|gg|tech|page|site|info|in|uk)(?![\w-])(?:\/[^\s<>()]*[^\s<>().,!?;:'"])?/gi;
 const HASHTAG_RE = /(^|[^\p{L}\p{N}_&/])#([\p{L}_][\p{L}\p{N}_]*)/gu;
 const EMOJI_RE = /\p{Extended_Pictographic}/u;
 const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
