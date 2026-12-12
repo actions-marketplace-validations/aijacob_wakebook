@@ -80,3 +80,10 @@ test('a file without sections gets the new one after its intro', () => {
   const out = mergeChangelog('# Changelog\n\nNotes.\n', NEW, { key: '1.1.0', link: null, unreleasedLink: null });
   assert.equal(out, '# Changelog\n\nNotes.\n\n## [1.1.0] - 2026-02-01\n\n### Added\n\n- New thing\n');
 });
+
+test('rewriting a section after links appear keeps one blank line', () => {
+  const first = mergeChangelog(null, NEW, { key: '1.1.0', link: null, unreleasedLink: null });
+  const second = mergeChangelog(first, NEW, { key: '1.1.0', link: 'https://l/1', unreleasedLink: null });
+  assert.doesNotMatch(second, /\n\n\n/);
+  assert.match(second, /- New thing\n\n\[1\.1\.0\]: https:\/\/l\/1\n$/);
+});

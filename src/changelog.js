@@ -198,15 +198,19 @@ export function mergeChangelog(existing, section, meta) {
   for (const r of [...remove].sort((a, b) => b.start - a.start)) lines.splice(r.start, r.end - r.start);
 
   const block = [...section.split('\n'), ''];
+  let at;
   if (firstHeading >= 0) {
-    // Removing sections above the insertion point shifts it.
-    const shift = remove.filter((r) => r.start < firstHeading).reduce((n, r) => n + (r.end - r.start), 0);
-    lines.splice(firstHeading - shift, 0, ...block);
+    at = firstHeading;
+    lines.splice(at, 0, ...block);
   } else {
-    let at = hasLinks ? linkStart : lines.length;
+    at = hasLinks ? linkStart : lines.length;
     while (at > 0 && lines[at - 1].trim() === '') at -= 1;
     lines.splice(at, 0, '', ...block);
+    at += 1;
   }
+  // One blank line after the new section, however much followed it before.
+  const after = at + block.length;
+  while (after < lines.length && lines[after].trim() === '') lines.splice(after, 1);
   let text = lines.join('\n');
   if (!text.endsWith('\n')) text += '\n';
   return eol === '\r\n' ? text.replace(/\n/g, '\r\n') : text;
