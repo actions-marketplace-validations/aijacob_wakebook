@@ -145,6 +145,9 @@ test('lint-post reads stdin and files', async () => {
   const ok = await cli(['lint-post', 'post.txt', '--channel', 'x', '-C', dir]);
   assert.equal(ok.code, 0);
   assert.match(ok.stdout, /clean/);
+  const missing = await cli(['lint-post', 'nope.txt', '--channel', 'x', '-C', dir]);
+  assert.equal(missing.code, 2);
+  assert.match(missing.stderr, /file not found: nope\.txt/);
 });
 
 test('lint-commits exit codes follow --fail-on', async () => {

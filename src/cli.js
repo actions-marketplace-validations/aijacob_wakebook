@@ -520,7 +520,15 @@ async function cmdLintPost(flags, args, io) {
   if (!CHANNELS.includes(channel)) throw new UsageError(`--channel must be one of: ${CHANNELS.join(', ')}`);
   const src = args[0];
   if (!src) throw new UsageError('lint-post needs a file path, or - to read stdin');
-  const text = src === '-' ? await io.readStdin() : readFileSync(resolve(/** @type {string} */ (flags.cwd || process.cwd()), src), 'utf8');
+  let text;
+  if (src === '-') text = await io.readStdin();
+  else {
+    // A relative path is looked up from where you ran the command, then from -C.
+    const candidates = [resolve(process.cwd(), src), resolve(/** @type {string} */ (flags.cwd || process.cwd()), src)];
+    const found = candidates.find((p) => existsSync(p));
+    if (!found) throw new UsageError(`file not found: ${src}`);
+    text = readFileSync(found, 'utf8');
+  }
   // Config is optional here: lint-post also works outside a repo.
   const cwd = resolve(/** @type {string} */ (flags.cwd || process.cwd()));
   const root = isRepo(cwd) ? repoRoot(cwd) : cwd;
