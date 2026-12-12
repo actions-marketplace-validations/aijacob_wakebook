@@ -1,0 +1,53 @@
+{
+  "name": "wakebook",
+  "version": "0.1.0",
+  "description": "Turn git history into a CHANGELOG, GitHub release notes and launch posts. Ship the code, then ship the story.",
+  "type": "module",
+  "bin": {
+    "wakebook": "bin/wakebook.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "skills",
+    "commands",
+    ".claude-plugin",
+    "docs/rules.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "fixtures": "node test/fixtures/build.js",
+    "lint:commits": "node bin/wakebook.js lint-commits",
+    "check": "node scripts/check.js"
+  },
+  "keywords": [
+    "changelog",
+    "release-notes",
+    "keep-a-changelog",
+    "conventional-commits",
+    "semver",
+    "git",
+    "launch",
+    "github-action",
+    "claude-code",
+    "agent-skill"
+  ],
+  "author": "Athul Iyju Jacob <aijacob@oldport.ae>",
+  "license": "MIT",
+  "homepage": "https://github.com/aijacob/wakebook#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/wakebook.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aijacob/wakebook/issues"
+  }
+}
