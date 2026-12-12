@@ -1,0 +1,13 @@
+{
+  "$schema": "./schema/wakebook.config.schema.json",
+  "project": {
+    "name": "wakebook",
+    "description": "Turns a repo's git history into a CHANGELOG, GitHub release notes and launch posts",
+    "url": "https://github.com/aijacob/wakebook",
+    "install": "npx wakebook"
+  },
+  "tagPrefix": "v",
+  "posts": {
+    "hashtags": ["opensource", "devtools"]
+  }
+}
