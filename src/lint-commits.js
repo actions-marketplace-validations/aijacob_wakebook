@@ -1,7 +1,11 @@
 // Conventional Commits lint with a suggested fix for each failing subject.
 import { parseConventional, classify } from './classify.js';
 import { isBot } from './filter.js';
-import { imperative, VAGUE_SUBJECT } from './text.js';
+import { imperative, VAGUE_SUBJECT, VERB_BASE } from './text.js';
+
+// Only flag a capitalized first word when it is a common verb, so proper nouns
+// ("Claude Code plugin", "GitHub API") do not trigger subject-case.
+const COMMON_VERBS = new Set([...Object.keys(VERB_BASE), ...Object.values(VERB_BASE), 'set', 'show', 'read', 'write', 'run', 'check', 'keep', 'skip', 'allow', 'avoid', 'bump', 'drop', 'expose', 'merge', 'revert', 'return', 'try', 'start', 'stop', 'print', 'log', 'warn', 'throw', 'pass', 'ignore', 'parse', 'load', 'save', 'build', 'test', 'tidy', 'simplify', 'extract', 'split', 'join', 'wrap', 'limit', 'cap', 'speed']);
 
 
 /** Strings a type could be a typo of. @param {string} a @param {string} b */
@@ -92,7 +96,7 @@ export function lintCommits(commits, config) {
     if (config.lint.scopes.length && conv.scope && !config.lint.scopes.includes(conv.scope)) {
       add('scope-enum', 'error', `scope "${conv.scope}" is not one of: ${config.lint.scopes.join(', ')}`);
     }
-    if (/^[A-Z][a-z]/.test(conv.description)) {
+    if (/^[A-Z][a-z]/.test(conv.description) && COMMON_VERBS.has(conv.description.split(/\s+/)[0].toLowerCase())) {
       add('subject-case', 'warn', 'description should start with a lowercase letter', subject.replace(conv.description, conv.description[0].toLowerCase() + conv.description.slice(1)));
     }
     if (/\.$/.test(conv.description)) {

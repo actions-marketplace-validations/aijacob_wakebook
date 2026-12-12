@@ -57,6 +57,11 @@ test('merges, reverts and bots are skipped; fixups are flagged', () => {
   assert.equal(r.findings[0].rule, 'fixup-commit');
 });
 
+test('subject-case ignores proper nouns', () => {
+  const r = run('feat(plugin): Claude Code plugin with a command', 'feat: GitHub API lookups');
+  assert.equal(r.findings.filter((f) => f.rule === 'subject-case').length, 0);
+});
+
 test('scope list is enforced when configured', () => {
   const cfg = defaults();
   cfg.lint.scopes = ['cli', 'core'];
