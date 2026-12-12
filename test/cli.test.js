@@ -137,7 +137,7 @@ test('post rejects unknown channels', async () => {
 });
 
 test('lint-post reads stdin and files', async () => {
-  const bad = await cli(['lint-post', '-', '--channel', 'x', '-C', fx.conventional], { readStdin: async () => 'Thrilled to announce — v2' });
+  const bad = await cli(['lint-post', '-', '--channel', 'x', '-C', fx.conventional], { readStdin: async () => 'Thrilled to announce \u2014 v2' });
   assert.equal(bad.code, 1);
   assert.match(bad.stdout, /em-dash/);
   const dir = mkdtempSync(join(tmpdir(), 'wakebook-post-'));

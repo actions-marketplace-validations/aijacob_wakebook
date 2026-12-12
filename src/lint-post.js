@@ -145,8 +145,8 @@ export function lintPost(text, { channel, config, banned, thread = false }) {
   }
 
   // Style rules for every channel.
-  if (all.includes('—')) findings.push({ rule: 'em-dash', severity: 'error', message: 'contains an em dash; use a comma, colon or full stop' });
-  if (/\s–\s/.test(all)) findings.push({ rule: 'en-dash-as-dash', severity: 'warn', message: 'en dash used as a sentence dash' });
+  if (all.includes('\u2014')) findings.push({ rule: 'em-dash', severity: 'error', message: 'contains an em dash; use a comma, colon or full stop' });
+  if (/\s\u2013\s/.test(all)) findings.push({ rule: 'en-dash-as-dash', severity: 'warn', message: 'en dash used as a sentence dash' });
   if (/\s--\s/.test(all)) findings.push({ rule: 'double-hyphen-dash', severity: 'warn', message: '" -- " used as a dash' });
   const lower = all.toLowerCase();
   for (const phrase of banned) {

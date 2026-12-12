@@ -20,7 +20,7 @@ test('Bluesky counts graphemes', () => {
 });
 
 test('em dash and banned phrases are errors', () => {
-  const r = lint('We are excited to announce v2 — a game-changer. https://x.dev', 'x');
+  const r = lint('We are excited to announce v2 \u2014 a game-changer. https://x.dev', 'x');
   assert.ok(rules(r).includes('em-dash'));
   assert.equal(r.findings.filter((f) => f.rule === 'banned-phrase').length, 2);
   assert.ok(failsAt(r.findings, 'error'));
