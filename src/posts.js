@@ -16,7 +16,7 @@ import { xLength, blueskyLength } from './lint-post.js';
 /**
  * @param {import('./analyze.js').Analysis} a
  * @param {import('./config.js').Config} config
- * @param {{ name?: string|null, description?: string|null, private?: boolean }|null} pkg
+ * @param {{ name?: string|null, description?: string|null, private?: boolean, bin?: unknown }|null} pkg
  * @returns {PostContext}
  */
 export function postContext(a, config, pkg) {
@@ -24,7 +24,7 @@ export function postContext(a, config, pkg) {
   const tag = a.version.tag;
   const releaseLink = a.repo && a.repo.host === 'github' && a.repo.url && tag ? `${a.repo.url}/releases/tag/${tag}` : null;
   const link = config.posts.link || config.project.url || releaseLink || (a.repo && a.repo.url) || null;
-  const install = config.project.install || (pkg && pkg.name && !pkg.private ? `npx ${pkg.name}@latest` : null);
+  const install = config.project.install || (pkg && pkg.name && !pkg.private ? (pkg.bin ? `npx ${pkg.name}@latest` : `npm install ${pkg.name}@latest`) : null);
   return {
     name,
     version: a.version.next,
@@ -46,12 +46,22 @@ function lowerFirst(s) {
   return s && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 }
 
-/** @param {string} s */
+/**
+ * The first sentence of a commit body, when the body opens with prose. Squash
+ * merge bodies (lists of commit subjects, "---" rules) are skipped.
+ * @param {string} s
+ */
 function firstSentence(s) {
-  const clean = s.replace(/\r?\n/g, ' ').replace(/<!--.*?-->/g, '').replace(/[#*_`>]/g, '').replace(/\s+/g, ' ').trim();
-  if (!clean) return null;
+  const para = (s || '').replace(/\r\n/g, '\n').split(/\n\s*\n/)[0].trim();
+  if (!para) return null;
+  if (/^[*\-#>|]|^\d+[.)]\s/.test(para)) return null;
+  if (/-{3,}|https?:\/\//.test(para)) return null;
+  if (/^[a-z]+(\([^)]*\))?!?:\s/i.test(para)) return null;
+  if (para.split('\n').some((l) => /^\s*([*\-]|[a-z]+(\([^)]*\))?!?:)\s/i.test(l))) return null;
+  const clean = para.replace(/\n/g, ' ').replace(/<!--.*?-->/g, '').replace(/[*_`>]/g, '').replace(/\s+/g, ' ').trim();
   const m = /^(.+?[.!?])(\s|$)/.exec(clean);
-  const sentence = (m ? m[1] : clean).trim();
+  if (!m) return null;
+  const sentence = m[1].trim();
   const words = sentence.split(' ');
   if (words.length < 4 || words.length > 28) return null;
   return sentence;
