@@ -1,0 +1,93 @@
+name: 'wakebook'
+description: 'Turn git history into release notes. Writes a draft release on tag push and lints commit messages on pull requests.'
+author: 'Athul Iyju Jacob <aijacob@oldport.ae>'
+branding:
+  icon: 'book-open'
+  color: 'blue'
+
+inputs:
+  mode:
+    description: 'auto, release, lint-commits or preview. auto picks release on tag pushes, lint-commits on pull requests when lint-commits is true, and preview otherwise.'
+    required: false
+    default: 'auto'
+  github-token:
+    description: 'Token for the GitHub API. Needs contents: write for draft releases and pull-requests: write for PR comments.'
+    required: false
+    default: ${{ github.token }}
+  from:
+    description: 'Start ref, exclusive. Default: the previous version tag, or the PR base.'
+    required: false
+    default: ''
+  to:
+    description: 'End ref, inclusive. Default: the pushed tag, or the PR head.'
+    required: false
+    default: ''
+  since:
+    description: 'Only commits after this date (preview mode).'
+    required: false
+    default: ''
+  path:
+    description: 'Only commits that touch this directory (monorepos).'
+    required: false
+    default: ''
+  tag-prefix:
+    description: 'Version tag prefix, for example v or my-pkg@.'
+    required: false
+    default: ''
+  config:
+    description: 'Path to wakebook.config.json.'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Fail the step when commit lint findings reach this level: error, warn, info or none.'
+    required: false
+    default: 'error'
+  draft-release:
+    description: 'On tag pushes, create or update a draft release with the notes. Published releases are never changed.'
+    required: false
+    default: 'true'
+  lint-commits:
+    description: 'On pull requests, check commit messages against Conventional Commits.'
+    required: false
+    default: 'false'
+  comment:
+    description: 'On pull requests, post the lint result as one PR comment that is edited in place on later runs.'
+    required: false
+    default: 'true'
+
+outputs:
+  version:
+    description: 'The release version (the pushed tag, or the suggested next version).'
+    value: ${{ steps.wakebook.outputs.version }}
+  bump:
+    description: 'major, minor, patch, prerelease, initial or none.'
+    value: ${{ steps.wakebook.outputs.bump }}
+  notes-file:
+    description: 'Path to a Markdown file with the release notes (release mode).'
+    value: ${{ steps.wakebook.outputs.notes-file }}
+  release-url:
+    description: 'URL of the draft release (release mode).'
+    value: ${{ steps.wakebook.outputs.release-url }}
+  findings:
+    description: 'Number of commit lint findings (lint-commits mode).'
+    value: ${{ steps.wakebook.outputs.findings }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: wakebook
+      shell: bash
+      run: node "${{ github.action_path }}/action/run.js"
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_FROM: ${{ inputs.from }}
+        INPUT_TO: ${{ inputs.to }}
+        INPUT_SINCE: ${{ inputs.since }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_TAG_PREFIX: ${{ inputs.tag-prefix }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_DRAFT_RELEASE: ${{ inputs.draft-release }}
+        INPUT_LINT_COMMITS: ${{ inputs.lint-commits }}
+        INPUT_COMMENT: ${{ inputs.comment }}
