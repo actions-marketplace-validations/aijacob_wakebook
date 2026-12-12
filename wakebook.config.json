@@ -6,8 +6,12 @@
     "url": "https://github.com/aijacob/wakebook",
     "install": "npx wakebook"
   },
+  "repo": "aijacob/wakebook",
   "tagPrefix": "v",
   "posts": {
-    "hashtags": ["opensource", "devtools"]
+    "hashtags": [
+      "opensource",
+      "devtools"
+    ]
   }
 }
