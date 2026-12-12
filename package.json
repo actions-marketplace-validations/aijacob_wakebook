@@ -4,14 +4,14 @@
   "description": "Turn git history into a CHANGELOG, GitHub release notes and launch posts. Ship the code, then ship the story.",
   "type": "module",
   "bin": {
-    "wakebook": "bin/wakebook.js"
+    "wakebook": "cli/wakebook.js"
   },
   "exports": {
     ".": "./src/index.js",
     "./package.json": "./package.json"
   },
   "files": [
-    "bin",
+    "cli",
     "src",
     "schema",
     "skills",
@@ -25,7 +25,7 @@
   "scripts": {
     "test": "node scripts/run-tests.js",
     "fixtures": "node test/fixtures/build.js",
-    "lint:commits": "node bin/wakebook.js lint-commits",
+    "lint:commits": "node cli/wakebook.js lint-commits",
     "check": "node scripts/check.js"
   },
   "keywords": [
