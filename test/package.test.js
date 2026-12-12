@@ -35,7 +35,7 @@ test('versions and authors agree across package, plugin and marketplace', () => 
 });
 
 test('skill frontmatter has a name and a short description', () => {
-  const text = readFileSync(join(root, 'skills/wakebook/SKILL.md'), 'utf8');
+  const text = readFileSync(join(root, 'skills/wakebook/SKILL.md'), 'utf8').replace(/\r\n/g, '\n');
   const m = /^---\n([\s\S]*?)\n---/.exec(text);
   assert.ok(m);
   assert.match(m[1], /^name: wakebook$/m);
