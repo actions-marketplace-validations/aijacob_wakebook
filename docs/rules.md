@@ -10,6 +10,7 @@ dropped commit. Lint ids show up as the `rule` of a finding.
 - [Noise filters](#noise-filters)
 - [Pull request matching](#pull-request-matching)
 - [Next version](#next-version)
+- [Highlights](#highlights)
 - [Post lint rules](#post-lint-rules)
 - [Commit lint rules](#commit-lint-rules)
 
@@ -280,6 +281,16 @@ with that prefix count, which is how monorepos keep one version per package.
   mismatch with the suggested bump is reported in `warnings`.
 - The new tag keeps the style of the old one: `v1.2.0` leads to `v1.3.0`,
   `1.2.0` to `1.3.0`, `pkg@1.2.0` to `pkg@1.3.0`.
+
+## Highlights
+
+Release notes, LinkedIn posts and X posts lead with the entries that score
+highest. The score is the type (security 60, feature 50, removal 45,
+deprecation 44, fix 40, performance 30, anything else 10), plus 100 for a breaking
+change, 2 for a scope, 3 for a known PR, 2 for high confidence, minus 5 for low
+confidence, plus up to 8 for the size of the change (log2 of lines touched).
+Ties keep the newest first. `release.highlights` sets how many lead the release
+notes (default 3).
 
 ## Post lint rules
 

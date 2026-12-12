@@ -34,6 +34,7 @@ import { imperative, upperFirst } from './text.js';
  * @property {string[]} reasons
  * @property {boolean} needsReview
  * @property {string[]} files
+ * @property {number} size          Lines added plus deleted.
  */
 
 /**
@@ -146,6 +147,7 @@ export async function analyze({ cwd, config, from = null, to = null, since = nul
       reasons: cls.reasons,
       needsReview: cls.confidence === 'low',
       files: c.files.map((f) => f.path),
+      size: c.files.reduce((n, f) => n + (f.added || 0) + (f.deleted || 0), 0),
     };
   });
 

@@ -9,6 +9,8 @@ export function score(e) {
   if (e.pr) s += 3;
   if (e.confidence === 'high') s += 2;
   if (e.confidence === 'low') s -= 5;
+  // Bigger changes lead among equals: up to 8 points for the lines touched.
+  s += Math.min(8, Math.log2(1 + (e.size || 0)));
   return s;
 }
 

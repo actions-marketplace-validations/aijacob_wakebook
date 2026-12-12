@@ -225,7 +225,7 @@ function toJson(a, config, extra = {}) {
     hash: e.hash, short: e.short, date: e.date, author: e.authorName, handle: e.handle, subject: e.subject,
     section: e.section, type: e.type, scope: e.scope, breaking: e.breaking, breakingNote: e.breakingNote,
     description: e.description, body: e.body, pr: e.pr, url: e.url, confidence: e.confidence, source: e.source,
-    reasons: e.reasons, needsReview: e.needsReview, files: e.files,
+    reasons: e.reasons, needsReview: e.needsReview, files: e.files, size: e.size,
   });
   /** @type {Record<string, unknown>} */
   const sections = {};
